@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>東京＋北海道冬日旅程｜2026/12/17–12/24 V28</title>
+  <title>東京＋北海道冬日旅程｜2026/12/17–12/24 V29</title>
   <meta name="description" content="東京與北海道冬日旅遊行程網站，含航班、每日行程、住宿、待辦清單、冬季美食與倒數。" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -840,6 +840,43 @@
 .pokemon-branch-text{padding:13px 13px 8px;font-size:.9rem;line-height:1.6}
 .pokemon-branch-text b{font-size:.98rem}
 #pokemon-branches{scroll-margin-top:110px}
+
+/* V29 冬季行前與行李清單 */
+.ready-section .section-card{background:#fffdfb}
+.ready-heading .pill{margin-bottom:12px}
+.ready-heading p{margin:4px 0 16px}
+.ready-overview{display:grid;gap:12px;grid-template-columns:1fr;margin-bottom:14px}
+.ready-meter-card,.ready-mini,.ready-alert{border:3px solid var(--ink);border-radius:20px;padding:14px;background:#fff;box-shadow:var(--shadow)}
+.ready-meter-label{display:flex;justify-content:space-between;gap:12px;align-items:center;font-weight:700}
+.ready-meter{height:16px;background:#f4f1ec;border:2px solid var(--ink);border-radius:999px;overflow:hidden;margin-top:12px}
+.ready-meter span{display:block;background:var(--green);height:100%;width:0;transition:width .2s}
+#packing .ready-meter span{background:var(--blue)}
+.ready-mini{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between;background:#f5faf0}
+.ready-mini a{border-bottom:2px solid var(--ink);font-weight:700}
+.ready-alert{background:#fff5de;margin:14px 0 16px}
+.ready-alert p{margin:5px 0 0;font-size:.94rem}
+.ready-snow{background:#edf7fc}
+.ready-groups{display:grid;gap:12px}
+.ready-group{border:3px solid var(--ink);border-radius:20px;background:#fff;box-shadow:var(--shadow);overflow:hidden}
+.ready-group summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:13px 14px;list-style:none;flex-wrap:wrap}
+.ready-group summary::-webkit-details-marker{display:none}
+.ready-group[open] summary{background:#fff9eb;border-bottom:2px solid var(--ink)}
+.ready-group-title{display:flex;gap:8px;align-items:center;font-size:1.02rem}
+.ready-summary-right{display:flex;gap:9px;align-items:center;flex-wrap:wrap;font-size:.85rem}
+.ready-summary-right .pill{padding:3px 7px;font-size:.72rem;box-shadow:none;border-width:2px}
+.ready-count{font-variant-numeric:tabular-nums;font-weight:700}
+.ready-items{margin:0;padding:9px 13px 13px;list-style:none;display:grid;gap:8px}
+.ready-item{display:flex;align-items:flex-start;gap:10px;border:2px solid #d5d0ca;border-radius:13px;padding:10px 11px;background:#fff}
+.ready-item:has(input:checked){background:#f0f8ee;border-color:#a0bfa0}
+.ready-item input{width:21px;height:21px;accent-color:#66a773;margin:2px 0 0;flex-shrink:0}
+.ready-item label{cursor:pointer;font-size:.94rem;line-height:1.55;flex:1}
+.ready-item input:checked + label{color:#586a58;text-decoration:line-through;text-decoration-thickness:1px}
+.ready-official{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:16px 0 0;font-size:.9rem}
+.ready-official a{border:2px solid var(--ink);border-radius:999px;padding:5px 9px;background:#fff;font-weight:700}
+.ready-official a:hover{background:var(--yellow)}
+.ready-small{font-size:.87rem;color:#5f5a58;margin:14px 0 0}
+@media(min-width:760px){.ready-overview{grid-template-columns:2fr 1fr}.ready-groups{grid-template-columns:repeat(2,minmax(0,1fr))}.ready-group:first-child{grid-column:span 2}}
+@media(max-width:480px){.ready-group summary{align-items:flex-start}.ready-summary-right{justify-content:flex-start}}
   </style>
 </head>
 <body>
@@ -852,6 +889,8 @@
       <nav class="nav-links" aria-label="主選單">
         <a href="#home">首頁</a>
         <a href="#flights">航班</a>
+        <a href="#preflight">行前準備</a>
+        <a href="#packing">行李清單</a>
         <a href="#itinerary">每日行程</a>
         <a href="#routes">每日路線圖</a>
         <a href="#meal-plan">三餐總覽</a>
@@ -968,6 +1007,103 @@
 <div class="note-warn" style="margin-top:14px"><strong>分組原則：</strong>12/19 A 組留東京使用吉伊卡哇樂園已訂門票；B 組同日直飛北海道、先吃烤羊肉。<strong>12/20 才四人在札幌會合</strong>，不用兩組在 12/19 互相等待。</div>
 </div></div></section>
 
+<!-- V29 departure + winter packing interactive checklists -->
+<section id="preflight" class="ready-section"><div class="container"><div class="section-card">
+<div class="ready-heading"><span class="pill green">2026/12/17–12/24</span><h2>🛫 日本出發前準備｜A、B 組分工檢查</h2><p class="sub">已依<strong>東京 3 晚＋札幌 4～5 晚、兩組不同時間抵達</strong>整理。勾選後會保存在<strong>目前使用的瀏覽器</strong>，不同手機或電腦不會自動同步；不要在公開頁面輸入護照或訂單個資。</p></div>
+<div class="ready-overview"><div class="ready-meter-card"><div class="ready-meter-label">✅ 行前準備完成度 <strong id="prep-progress-text">0 / 0</strong></div><div class="ready-meter" role="progressbar" aria-label="行前準備進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="prep-progress-bar"><span id="prep-progress-fill"></span></div></div>
+<div class="ready-mini">🧳 <strong>行李清單</strong> <span id="pack-nav-progress">0 / 0</span><a href="#packing">往下查看 ↓</a></div></div>
+<div class="ready-alert"><strong>📆 最近要注意的日期</strong><p>札幌 Agoda 取消期限（憑證顯示）：<strong>A 組 12/3 前、B 組 12/5 前</strong>；東京為 <strong>12/14 前</strong>。請核對實際訂單條款、延後扣款與是否仍需修改。12/19 吉伊卡哇票與 12/20 羽田國內線時段已固定。</p></div>
+<div class="ready-groups"><details class="ready-group" open>
+<summary><span class="ready-group-title"><span aria-hidden="true">🛂</span><strong>護照、入境與證件</strong></span><span class="ready-summary-right"><span class="pill blue">四人都要</span><span class="ready-count" data-ready-group-count>0/5</span><span aria-hidden="true">▾</span></span></summary>
+<ul class="ready-items"><li class="ready-item"><input class="trip-check-input" type="checkbox" id="prep-01"><label for="prep-01">逐一檢查四人護照效期、姓名與機票完全一致；若持載有身分證字號的台灣護照，短期觀光通常可免簽入境日本。</label></li>
+<li class="ready-item"><input class="trip-check-input" type="checkbox" id="prep-02"><label for="prep-02">A 組 12/17 成田、B 組 12/19 新千歲：四人各自完成 Visit Japan Web 入境審查／海關資料；截圖或離線保存 QR Code。</label></li>
+<li class="ready-item"><input class="trip-check-input" type="checkbox" id="prep-03"><label for="prep-03">確認 A、B 組入境住宿地址：東京京急 EX INN 濱松町・大門站前／札幌京王 Prelia；入境卡使用各組實際首晚地址。</label></li>
+<li class="ready-item"><input class="trip-check-input" type="checkbox" id="prep-04"><label for="prep-04">護照、回程機票與住宿確認資料另備一份離線副本；包含吉伊卡哇樂園 12/19 12:20 入場 QR Code。</label></li>
+<li class="ready-item"><input class="trip-check-input" type="checkbox" id="prep-05"><label for="prep-05">各組共享緊急聯絡資訊、飯店名稱與地圖；個人護照照片、訂房編號不要公開在旅遊網站。</label></li></ul></details>
+<details class="ready-group" >
+<summary><span class="ready-group-title"><span aria-hidden="true">✈️</span><strong>航班、住宿與重要訂位</strong></span><span class="ready-summary-right"><span class="pill pink">A／B 分工</span><span class="ready-count" data-ready-group-count>0/6</span><span aria-hidden="true">▾</span></span></summary>
+<ul class="ready-items"><li class="ready-item"><input class="trip-check-input" type="checkbox" id="prep-06"><label for="prep-06">核對 A 組 TR874（12/17 桃園→成田）、NH055（12/20 羽田 T2 09:00→新千歲）；B 組 TR892（12/19 桃園→新千歲），兩組 12/24 TR893 回台。</label></li>
+<li class="ready-item"><input class="trip-check-input" type="checkbox" id="prep-07"><label for="prep-07">確認酷航、ANA 各航段的託運額度、隨身行李重量與尺寸；回程購物較多，預先評估是否需要加購重量。</label></li>
+<li class="ready-item"><input class="trip-check-input" type="checkbox" id="prep-08"><label for="prep-08">已訂飯店再核一次：東京 12/17～20 京急 EX INN；札幌 A 12/20～24、B 12/19～24 京王 Prelia。B 組可於 12/19 自行辦理入住；不同房型無法同樓層。</label></li>
+<li class="ready-item"><input class="trip-check-input" type="checkbox" id="prep-09"><label for="prep-09">確認 Agoda 延後扣款及取消日期：札幌 A 組憑證載 12/3 前、B 組 12/5 前、東京 12/14 前免費取消；實際以各訂單最新條款為準。</label></li>
+<li class="ready-item"><input class="trip-check-input" type="checkbox" id="prep-10"><label for="prep-10">確認尚未訂的餐廳：12/19 今半日本橋／成藏擇一；札幌德壽 K-place 用餐日及四人座位先決定，不把候選當已訂位。</label></li>
+<li class="ready-item"><input class="trip-check-input" type="checkbox" id="prep-11"><label for="prep-11">12/19 吉伊卡哇樂園入場票／12/20 羽田國內線交通，分別設手機提醒，避免購物逛過頭。</label></li></ul></details>
+<details class="ready-group" >
+<summary><span class="ready-group-title"><span aria-hidden="true">📱</span><strong>網路、交通與付款</strong></span><span class="ready-summary-right"><span class="pill green">出發前設定</span><span class="ready-count" data-ready-group-count>0/5</span><span aria-hidden="true">▾</span></span></summary>
+<ul class="ready-items"><li class="ready-item"><input class="trip-check-input" type="checkbox" id="prep-12"><label for="prep-12">選定日本 eSIM／漫遊方案，確認手機支援與解鎖；先安裝設定，抵日後再依方案啟用。</label></li>
+<li class="ready-item"><input class="trip-check-input" type="checkbox" id="prep-13"><label for="prep-13">預先下載 Google Maps 離線地圖（東京、札幌、小樽）、翻譯軟體與飯店地址日文；開啟電車及 JR 北海道運行資訊。</label></li>
+<li class="ready-item"><input class="trip-check-input" type="checkbox" id="prep-14"><label for="prep-14">確認 Suica／PASMO／Kitaca 或可用的交通 IC 卡，預先儲值；準備少量日圓現金以備小店、寄物櫃或交通備用。</label></li>
+<li class="ready-item"><input class="trip-check-input" type="checkbox" id="prep-15"><label for="prep-15">信用卡預先開啟海外交易通知、確認刷卡／提款設定；將緊急停卡方式離線保存。</label></li>
+<li class="ready-item"><input class="trip-check-input" type="checkbox" id="prep-16"><label for="prep-16">安排 12/17 成田→大門、12/20 大門→羽田 T2；B 組 12/19 新千歲→札幌站，查好末班車與雪天延誤備案。</label></li></ul></details>
+<details class="ready-group" >
+<summary><span class="ready-group-title"><span aria-hidden="true">🧤</span><strong>冬季安全、健康與入境限制</strong></span><span class="ready-summary-right"><span class="pill yellow">北海道重點</span><span class="ready-count" data-ready-group-count>0/5</span><span aria-hidden="true">▾</span></span></summary>
+<ul class="ready-items"><li class="ready-item"><input class="trip-check-input" type="checkbox" id="prep-17"><label for="prep-17">確認旅平險與旅遊不便險承保內容：班機延誤、行李延誤、醫療、雪天交通中斷；滑雪若成行另外確認活動保障。</label></li>
+<li class="ready-item"><input class="trip-check-input" type="checkbox" id="prep-18"><label for="prep-18">出發前 3～5 天查看札幌、小樽氣溫、降雪、強風和 JR 北海道營運狀況；雪天移動不要把景點排滿。</label></li>
+<li class="ready-item"><input class="trip-check-input" type="checkbox" id="prep-19"><label for="prep-19">常用藥帶原包裝與必要處方／英文資料，特殊藥物先查日本攜入規定；備護唇膏、保濕霜與防曬。</label></li>
+<li class="ready-item"><input class="trip-check-input" type="checkbox" id="prep-20"><label for="prep-20">入境日本不要帶肉乾、肉類製品或一般新鮮蔬果；返台前也檢查水果、肉品等檢疫限制。</label></li>
+<li class="ready-item"><input class="trip-check-input" type="checkbox" id="prep-21"><label for="prep-21">提前把防水防滑靴穿出門試走；鞋底抓地力比外型更重要，避免雪天滑倒。</label></li></ul></details>
+<details class="ready-group" >
+<summary><span class="ready-group-title"><span aria-hidden="true">⏰</span><strong>出發前 48 小時</strong></span><span class="ready-summary-right"><span class="pill blue">最後檢查</span><span class="ready-count" data-ready-group-count>0/5</span><span aria-hidden="true">▾</span></span></summary>
+<ul class="ready-items"><li class="ready-item"><input class="trip-check-input" type="checkbox" id="prep-22"><label for="prep-22">依資格使用酷航起飛前 48 小時至 1.5 小時的線上報到；ANA NH055 也先查報到與行李規則。</label></li>
+<li class="ready-item"><input class="trip-check-input" type="checkbox" id="prep-23"><label for="prep-23">確認四人護照與手機、Visit Japan Web QR、電子機票、飯店確認信、旅遊保險都可離線開啟。</label></li>
+<li class="ready-item"><input class="trip-check-input" type="checkbox" id="prep-24"><label for="prep-24">行動電源充滿電、確認容量 Wh 標示及航司規定；酷航與 ANA 原則最多 2 顆，只能手提，機上不可使用或充電。</label></li>
+<li class="ready-item"><input class="trip-check-input" type="checkbox" id="prep-25"><label for="prep-25">確認機場交通、集合時間和行李公斤數；12/20 A 組清晨要從濱松町前往羽田 T2，前晚先整理好隨身包。</label></li>
+<li class="ready-item"><input class="trip-check-input" type="checkbox" id="prep-26"><label for="prep-26">四人共享最新版行程網址、即時聯絡方式及若 JR 停駛的會合備案；確認手機可在日本使用網路。</label></li></ul></details></div>
+<div class="ready-official"><strong>🔗 官方確認資料</strong>
+<a target="_blank" rel="noopener noreferrer" href="https://www.vjw.digital.go.jp/">Visit Japan Web</a>
+<a target="_blank" rel="noopener noreferrer" href="https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html">日本免簽規則</a>
+<a target="_blank" rel="noopener noreferrer" href="https://www.flyscoot.com/zhtw/manage/get-ready-to-fly/check-in-guide">酷航報到</a>
+<a target="_blank" rel="noopener noreferrer" href="https://www.flyscoot.com/en/advisory/advisory-on-power-bank-usage-onboard">酷航行動電源</a>
+<a target="_blank" rel="noopener noreferrer" href="https://www.ana.co.jp/zh/tw/special-notice/001394.html">ANA 行動電源</a>
+<a target="_blank" rel="noopener noreferrer" href="https://www.maff.go.jp/pps/j/pqaqinfo_chh.html">日本植物檢疫</a>
+<a target="_blank" rel="noopener noreferrer" href="https://www.aphia.gov.tw/ws.php?id=4502">台灣入境檢疫</a></div>
+</div></div></section>
+<section id="packing" class="ready-section"><div class="container"><div class="section-card">
+<div class="ready-heading"><span class="pill blue">東京購物 × 北海道雪地</span><h2>🧳 行李準備清單｜冬季保暖＋回程購物空間</h2><p class="sub">A 組約 7 晚、B 組札幌約 5 晚；建議<strong>保暖分層＋衣物少量輪替</strong>，不必每天帶整套厚重衣服。札幌與小樽更重視防風、防滑、防水；東京市區適合可拆的分層穿搭。</p></div>
+<div class="ready-overview"><div class="ready-meter-card"><div class="ready-meter-label">🎒 行李打包完成度 <strong id="pack-progress-text">0 / 0</strong></div><div class="ready-meter" role="progressbar" aria-label="行李準備進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="pack-progress-bar"><span id="pack-progress-fill"></span></div></div>
+<div class="ready-mini">✅ <strong>行前準備</strong> <span id="prep-nav-progress">0 / 0</span><a href="#preflight">返回檢查 ↑</a></div></div>
+<div class="ready-alert ready-snow"><strong>❄️ 打包優先順序</strong><p><strong>防滑防水鞋 ＞ 分層衣物 ＞ 手套毛帽 ＞ 保濕用品</strong>。行動電源依酷航／ANA 2026 規範最多 2 顆且不可託運；容量較大的產品須事先確認核准條件，行李額度依每人的訂單為準。</p></div>
+<div class="ready-groups"><details class="ready-group" open>
+<summary><span class="ready-group-title"><span aria-hidden="true">🎒</span><strong>隨身手提｜不可託運的關鍵物品</strong></span><span class="ready-summary-right"><span class="pill pink">上機前複查</span><span class="ready-count" data-ready-group-count>0/6</span><span aria-hidden="true">▾</span></span></summary>
+<ul class="ready-items"><li class="ready-item"><input class="trip-check-input" type="checkbox" id="pack-27"><label for="pack-27">護照、信用卡、少量日圓現金、交通卡、手機，放在容易拿的隨身小包。</label></li>
+<li class="ready-item"><input class="trip-check-input" type="checkbox" id="pack-28"><label for="pack-28">手機充電線、耳機、相機、鏡頭與貴重電子設備隨身攜帶。</label></li>
+<li class="ready-item"><input class="trip-check-input" type="checkbox" id="pack-29"><label for="pack-29">行動電源最多 2 顆，依酷航及 ANA 規定放隨身包，不託運、不放頭頂置物櫃；機上禁止使用或充電。</label></li>
+<li class="ready-item"><input class="trip-check-input" type="checkbox" id="pack-30"><label for="pack-30">每日必需藥品、眼鏡或隱形眼鏡用品、必要處方資料隨身帶。</label></li>
+<li class="ready-item"><input class="trip-check-input" type="checkbox" id="pack-31"><label for="pack-31">航班／住宿／吉伊卡哇樂園 QR Code 的離線副本與旅遊保險聯絡方式。</label></li>
+<li class="ready-item"><input class="trip-check-input" type="checkbox" id="pack-32"><label for="pack-32">登機小包備一件保暖層、口罩、衛生紙、濕紙巾、護唇膏。</label></li></ul></details>
+<details class="ready-group" >
+<summary><span class="ready-group-title"><span aria-hidden="true">🧥</span><strong>東京＋北海道穿搭｜精簡但夠暖</strong></span><span class="ready-summary-right"><span class="pill green">約 5–8 天</span><span class="ready-count" data-ready-group-count>0/7</span><span aria-hidden="true">▾</span></span></summary>
+<ul class="ready-items"><li class="ready-item"><input class="trip-check-input" type="checkbox" id="pack-33"><label for="pack-33">防風且保暖的冬季外套 1 件，最好防水或具防潑水能力；東京可能不需穿太厚，北海道要能擋風雪。</label></li>
+<li class="ready-item"><input class="trip-check-input" type="checkbox" id="pack-34"><label for="pack-34">發熱衣／排汗保暖內搭約 3～4 件，能重複穿或利用飯店洗衣。</label></li>
+<li class="ready-item"><input class="trip-check-input" type="checkbox" id="pack-35"><label for="pack-35">刷毛外套／羊毛或針織中層約 2～3 件，方便北海道室內外分層穿脫。</label></li>
+<li class="ready-item"><input class="trip-check-input" type="checkbox" id="pack-36"><label for="pack-36">長褲約 2～3 件，其中一件適合雪地且不易吸水；保暖褲襪／內搭褲約 1～2 件。</label></li>
+<li class="ready-item"><input class="trip-check-input" type="checkbox" id="pack-37"><label for="pack-37">內衣褲、襪子約 4～6 套；厚保暖襪至少 3～4 雙，雪鞋穿著需預留空間。</label></li>
+<li class="ready-item"><input class="trip-check-input" type="checkbox" id="pack-38"><label for="pack-38">輕便睡衣或飯店休息服、可替換衣物一套；大型購物日背包不要裝太滿。</label></li>
+<li class="ready-item"><input class="trip-check-input" type="checkbox" id="pack-39"><label for="pack-39">防水防滑靴 1 雙穿上飛機；如想帶第二雙鞋，優先輕量、好走的室內／市區鞋。</label></li></ul></details>
+<details class="ready-group" >
+<summary><span class="ready-group-title"><span aria-hidden="true">❄️</span><strong>北海道下雪必備｜小樽與札幌</strong></span><span class="ready-summary-right"><span class="pill blue">別只帶一般球鞋</span><span class="ready-count" data-ready-group-count>0/6</span><span aria-hidden="true">▾</span></span></summary>
+<ul class="ready-items"><li class="ready-item"><input class="trip-check-input" type="checkbox" id="pack-40"><label for="pack-40">防水防滑鞋底、需要時可拆卸的止滑鞋套；室內或特定地板要依規定取下。</label></li>
+<li class="ready-item"><input class="trip-check-input" type="checkbox" id="pack-41"><label for="pack-41">防風保暖手套（可觸控手機）、毛帽／耳罩、圍巾或脖圍。</label></li>
+<li class="ready-item"><input class="trip-check-input" type="checkbox" id="pack-42"><label for="pack-42">暖暖包少量、保溫水瓶與保暖襪；依各航空與機場對暖暖包的運輸要求攜帶。</label></li>
+<li class="ready-item"><input class="trip-check-input" type="checkbox" id="pack-43"><label for="pack-43">護唇膏、保濕乳液、護手霜、防曬乳；北海道室內暖氣通常較乾燥。</label></li>
+<li class="ready-item"><input class="trip-check-input" type="checkbox" id="pack-44"><label for="pack-44">防水收納袋／夾鏈袋收濕襪、手套、雨雪天小物；雪地拍照可備擦鏡布、手機掛繩。</label></li>
+<li class="ready-item"><input class="trip-check-input" type="checkbox" id="pack-45"><label for="pack-45">12/21 小樽天狗山與運河拍照：預留可穿戴手套操作手機的安排，雪天移動與日落時間要留緩衝。</label></li></ul></details>
+<details class="ready-group" >
+<summary><span class="ready-group-title"><span aria-hidden="true">🔌</span><strong>盥洗、電子與旅行工具</strong></span><span class="ready-summary-right"><span class="pill yellow">打包前確認</span><span class="ready-count" data-ready-group-count>0/5</span><span aria-hidden="true">▾</span></span></summary>
+<ul class="ready-items"><li class="ready-item"><input class="trip-check-input" type="checkbox" id="pack-46"><label for="pack-46">充電器、USB-C／Lightning 線、分接頭；日本使用 100V，電器務必確認標示 100–240V 才可直接使用。</label></li>
+<li class="ready-item"><input class="trip-check-input" type="checkbox" id="pack-47"><label for="pack-47">旅行分裝保養品、洗卸用品、牙刷與個人用品；手提液體依出發機場及航線的安檢規定分裝。</label></li>
+<li class="ready-item"><input class="trip-check-input" type="checkbox" id="pack-48"><label for="pack-48">眼鏡／隱形眼鏡、保濕眼藥水、個人衛生用品與常用保養品。</label></li>
+<li class="ready-item"><input class="trip-check-input" type="checkbox" id="pack-49"><label for="pack-49">可摺疊購物袋／環保袋、輕量小背包、行李收納袋與洗衣袋。</label></li>
+<li class="ready-item"><input class="trip-check-input" type="checkbox" id="pack-50"><label for="pack-50">行李秤、摺疊傘／防水帽與充電插頭；依住宿提供的備品減少重複攜帶。</label></li></ul></details>
+<details class="ready-group" >
+<summary><span class="ready-group-title"><span aria-hidden="true">🧳</span><strong>北海道伴手禮與回台前</strong></span><span class="ready-summary-right"><span class="pill pink">12/24 返台</span><span class="ready-count" data-ready-group-count>0/5</span><span aria-hidden="true">▾</span></span></summary>
+<ul class="ready-items"><li class="ready-item"><input class="trip-check-input" type="checkbox" id="pack-51"><label for="pack-51">行李預留約 20～30% 空間給藥妝、球鞋、UNIQLO、零食與伴手禮，出發前先稱重。</label></li>
+<li class="ready-item"><input class="trip-check-input" type="checkbox" id="pack-52"><label for="pack-52">生ノースマン、乳製品或需要冷藏的商品先確認保存期限，優先在日本吃完；有溫度限制的食品不隨便長途常溫攜帶。</label></li>
+<li class="ready-item"><input class="trip-check-input" type="checkbox" id="pack-53"><label for="pack-53">12/24 新千歲機場採購 SNOW CHEESE、札幌農學校及其他甜點，預留安檢、退稅與行李託運時間。</label></li>
+<li class="ready-item"><input class="trip-check-input" type="checkbox" id="pack-54"><label for="pack-54">返台前檢查禁帶生鮮水果、肉製品等檢疫物品；海鮮加工品、含肉零食不要憑感覺帶，先查規定。</label></li>
+<li class="ready-item"><input class="trip-check-input" type="checkbox" id="pack-55"><label for="pack-55">最後檢查飯店抽屜、插座、浴室與保險箱；所有充電寶都要在隨身包，不能留在托運箱。</label></li></ul></details></div>
+<p class="ready-small">提醒：購物、滑雪或臨時更換航班可能改變打包內容；上表是建議清單，不等於每一項都必須購買。若同一瀏覽器多人共用，勾選狀態也是共用的。</p>
+</div></div></section>
 <section id="itinerary">
       <div class="container">
         <div class="section-card">
@@ -1613,7 +1749,7 @@
               <li class="todo-item"><input type="checkbox" id="todo2"><label for="todo2">✅ 住宿已訂：東京京急 EX INN（12/17～20）；札幌京王 Prelia（A 組 12/20～24、B 組 12/19～24）</label></li>
               <li class="todo-item"><input type="checkbox" id="todo29"><label for="todo29">12/17 進東京入住京急 EX INN 後，可在大門站附近吃松屋／日高屋（二選一），再逛 24 小時 SUGI 芝大門藥妝。帶護照與購物清單，調劑櫃檯非全天營業；不要再排丸之內／今半。</label></li>
 <li class="todo-item"><input type="checkbox" id="todo3"><label for="todo3">🎟️ 12/19（六）12:20 吉伊卡哇樂園已訂票；當天帶 QR Code，12:05 前全員到 Sunshine City Annex B1F 專用入口（不用重複購票）</label></li>
-              <li class="todo-item"><input type="checkbox" id="todo21"><label for="todo21">向京王 Prelia 確認 A/B 兩筆訂房、B 組 12/19 能否自行先入住、兩房能否安排隔壁／同層附近且 B 組不必換房（待飯店回覆）</label></li>
+              <li class="todo-item"><input type="checkbox" id="todo21"><label for="todo21">京王 Prelia 已回信：A/B 兩筆訂房均確認，B 組 12/19 可自行入住；因房型不同無法安排隔壁或同樓層。B 組是否無須中途換房未在回信中明說，可視需要再問。</label></li>
               <li class="todo-item"><input type="checkbox" id="todo22"><label for="todo22">B 組 12/19 抵札幌當晚吃達摩；12/20 B 組先吃 さえら／奧芝，下午大丸與 A 組會合</label></li>
               <li class="todo-item"><input type="checkbox" id="todo23"><label for="todo23">帝王蟹必吃：12/21 小樽三角市場／12/23 08:00 三上現煮早餐（推薦，之後神宮、午餐湯咖哩保留）／12/24 三上早餐後備三選一；先確認四人可吃整隻現煮帝王蟹，毛蟹也想品嚐</label></li>
               <li class="todo-item"><input type="checkbox" id="todo24"><label for="todo24">帝王蟹必吃：三上商店優先 12/23 08:00 早餐（神宮前）。電話店面 011-623-5688／二樓食堂 011-215-5655 確認選整隻現煮、烹調等待、四人內用；12/24（四）只是後備，舊版曾寫週四公休，務必確認</label></li>
@@ -1708,7 +1844,7 @@
 </article>
 <article class="stay-card"><div class="pill blue">✅ 札幌｜A 4 晚＋B 5 晚・已訂房</div><div class="place">京王 Prelia Hotel 札幌</div>
 <p><strong>A 組：12/20～12/24，2 人、1 房、Hollywood Twin（好萊塢雙床房）。</strong><br><strong>B 組：12/19～12/24，2 人、1 房、King Double（特大雙人床房）。</strong>兩組均已取得 Agoda 訂房確認單。</p>
-<p class="sub">B 組預計 12/19 20:00～21:00 先到飯店；A 組 12/20 抵達。已準備向飯店確認 B 組能否自行入住、兩房 12/20 起能否安排隔壁或同樓層附近，並希望 B 組不用中途換房。<strong>相鄰安排尚未保證。</strong></p>
+<p class="sub">B 組預計 12/19 20:00～21:00 先到飯店；A 組 12/20 抵達。飯店已回覆<strong>B 組 12/19 可自行入住</strong>，兩筆訂房均確認。因房型不同，<strong>無法安排隔壁或同樓層</strong>；B 組連續住宿五晚，中途是否需要換房並未在回信中明說。</p>
 <p class="sub">📍 JR 札幌站北口步行約 3 分鐘，有大浴場（非天然溫泉）。<a href="https://www.keioprelia.co.jp/sapporo/en/" target="_blank" rel="noopener noreferrer">官網 ↗</a>　<a href="https://www.google.com/maps/search/?api=1&amp;query=Keio%20Prelia%20Hotel%20Sapporo" target="_blank" rel="noopener noreferrer">Google 地圖 ↗</a></p></article>
 </div>
 <h3 style="margin:22px 0 8px;">♨️ 札幌飯店比較紀錄｜京王 Prelia 已訂房</h3>
@@ -1718,7 +1854,7 @@
               <span class="pill green">✅ 已訂房｜JR 札幌站北口近</span>
               <h4>京王プレリアホテル札幌｜Keio Prelia Hotel Sapporo</h4>
               <p>2019 年開幕，JR 札幌站<strong>北口步行約 3 分鐘</strong>；住客休息室、洗衣設備、免費大浴場（非天然溫泉），雪天出遊小樽／旭川便利。</p>
-              <p><strong>已訂：</strong>A 組 12/20～12/24 Hollywood Twin；B 組 12/19～12/24 King Double。相鄰房間與 B 組提前獨立入住方式仍待飯店確認。</p>
+              <p><strong>已訂：</strong>A 組 12/20～12/24 Hollywood Twin；B 組 12/19～12/24 King Double。飯店已確認 B 組可提前獨立入住；不同房型無法安排隔壁或同樓層。</p>
               <p><a href="https://www.keioprelia.co.jp/sapporo/en/" target="_blank" rel="noopener noreferrer">官方飯店網站 ↗</a></p>
             </article>
 
@@ -1750,8 +1886,8 @@
 
     <footer class="footer">
       <div class="container">
-        東京＋北海道冬日旅程網站 ♡｜V27・12/18 極味屋提前吃、飯後逛街<br>
-        兩房相鄰安排與入住細節以飯店回覆為準；每日行程可持續微調。
+        東京＋北海道冬日旅程網站 ♡｜V29・新增行前準備與冬季行李清單<br>
+        札幌飯店已確認兩組訂單與朋友可自行入住，房型不同無法同樓層；每日行程仍可持續調整。
       </div>
     </footer>
   </main>
@@ -1855,6 +1991,44 @@
       const tab=document.querySelector('.tab-btn[aria-controls="'+day+'"]');
       if(tab) tab.click();
     }));
+
+    // V29 行前準備＆行李清單：僅存在目前瀏覽器，與既有待辦／購物清單分開。
+    (function(){
+      const boxes=Array.from(document.querySelectorAll('#preflight .trip-check-input, #packing .trip-check-input'));
+      const key='tokyo-hokkaido-2026-preflight-packing-v1';
+      let saved={};
+      try { saved=JSON.parse(localStorage.getItem(key)||'{}'); } catch(err){ saved={}; }
+      function refresh(){
+        for(const sec of ['preflight','packing']){
+          const section=document.getElementById(sec);
+          if(!section)continue;
+          const all=Array.from(section.querySelectorAll('.trip-check-input'));
+          const done=all.filter(x=>x.checked).length;
+          const isPrep=sec==='preflight';
+          const t=document.getElementById(isPrep?'prep-progress-text':'pack-progress-text');
+          const bar=document.getElementById(isPrep?'prep-progress-fill':'pack-progress-fill');
+          const meter=document.getElementById(isPrep?'prep-progress-bar':'pack-progress-bar');
+          const nav=document.getElementById(isPrep?'prep-nav-progress':'pack-nav-progress');
+          if(t)t.textContent=done+' / '+all.length;
+          if(nav)nav.textContent=done+' / '+all.length;
+          if(bar)bar.style.width=(all.length?done/all.length*100:0)+'%';
+          if(meter)meter.setAttribute('aria-valuenow',String(all.length?Math.round(done/all.length*100):0));
+          section.querySelectorAll('.ready-group').forEach(group=>{
+            const g=Array.from(group.querySelectorAll('.trip-check-input'));
+            const counter=group.querySelector('[data-ready-group-count]');
+            if(counter)counter.textContent=g.filter(x=>x.checked).length+'/'+g.length;
+          });
+        }
+      }
+      boxes.forEach(box=>{
+        box.checked=!!saved[box.id];
+        box.addEventListener('change',()=>{
+          try {localStorage.setItem(key,JSON.stringify(Object.fromEntries(boxes.map(x=>[x.id,x.checked]))));}catch(err){}
+          refresh();
+        });
+      });
+      refresh();
+    })();
   </script>
 </body>
 </html>
